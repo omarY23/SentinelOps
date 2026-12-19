@@ -3,12 +3,14 @@ export
 PY=.venv/bin/python
 K=kubectl --context kind-sentinelops
 COMPOSE=docker compose -f deploy/compose.yaml
-.PHONY: setup up seed train demo test deploy smoke evaluate down api ui drill offline ci-smoke
+.PHONY: setup up seed train demo test deploy smoke evaluate down api ui drill offline ci-smoke monitor
 setup:
 	uv sync --frozen --all-extras
 	test -f .env || cp .env.example .env
 up:
 	$(COMPOSE) up -d --wait
+monitor:
+	$(COMPOSE) -f deploy/monitoring.yaml --profile monitoring up -d --wait prometheus grafana
 seed:
 	$(PY) -m sentinel.data
 train:
@@ -39,4 +41,4 @@ evaluate:
 	bash deploy/evaluate.sh
 down:
 	-helm uninstall sentinelops --kube-context kind-sentinelops
-	$(COMPOSE) down
+	$(COMPOSE) -f deploy/monitoring.yaml --profile monitoring down

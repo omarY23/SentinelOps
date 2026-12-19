@@ -39,6 +39,7 @@ Local Windows Docker Desktop run with a Linux kind node. These measurements desc
 | Timeout | A simulated read timeout generated one attempt and two retries. The result requested review. An early real 3B call also timed out twice and produced an unsupported answer. The revised schema limits IDs to available evidence. |
 | Offline retrieval | A full image started with Docker networking disabled returned “missing evidence: retrieval offline”, zero model calls and no hypothesis. |
 | Full local image | The preloaded image rolled out. PostgreSQL connected, the three HTTP probes returned 200 and a Service replay accepted 106 events. |
+| Monitoring | Prometheus reported a healthy host API scrape. Promtool validated the configuration and one alert. The Grafana search API returned the provisioned dashboard. |
 | Review integrity | Tests rejected unknown citations and acceptance without a cause. A late minute bridged two investigations into one. |
 
 ## Example trace
@@ -59,6 +60,10 @@ The full image at revision `0efef2c` exported this rule-path trace to Phoenix. T
 ```
 
 Generation adds one span per inference attempt. Raw logs, prompts, model output and secrets are excluded from application spans. Prometheus users can scrape `/metrics` on each API pod using the scrape annotations, load [the alert rule](../deploy/alerts.yaml) and import [the Grafana dashboard](../deploy/grafana.json) with a default Prometheus data source. The alert covers a failure ratio above 20% for five minutes. Short-lived CronJob process counters are not aggregated into API metrics.
+
+## Optional host monitoring
+
+With the host API listening on port 8000, run `make monitor`. Check [Prometheus targets](http://127.0.0.1:9090/targets), [alert status](http://127.0.0.1:9090/alerts) and [Grafana dashboards](http://127.0.0.1:3000/dashboards). Grafana permits local anonymous viewing. Keep these loopback bindings. For a native Linux host, the Prometheus container must reach the API over the Docker bridge. Adjust its private target if required. The dashboard needs at least two scrape samples before rates appear. An alert rule can fire locally without an external notification receiver.
 
 ## Limits
 

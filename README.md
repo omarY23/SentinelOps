@@ -74,6 +74,7 @@ flowchart LR
 |---|---|
 | `make setup` | Install the locked environment and initialize a local configuration |
 | `make up` | Start PostgreSQL, Qdrant and Phoenix |
+| `make monitor` | Load the local Prometheus rules and Grafana dashboard for the host API |
 | `make seed train` | Generate data and fit a trusted local detector artifact |
 | `make api`, `make ui` | Start each foreground service in its own terminal |
 | `make demo` | Replay complete and masked pool incidents twice |
