@@ -1,0 +1,5 @@
+image: sentinelops:smoke
+env:
+  FAKE_MODEL: "1"
+  QDRANT_URL: ""
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""

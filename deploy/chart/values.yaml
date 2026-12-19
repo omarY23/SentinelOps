@@ -1,0 +1,8 @@
+image: sentinelops:local
+pullPolicy: Never
+secret: sentinel-db
+env:
+  OLLAMA_URL: http://host.docker.internal:11434
+  QDRANT_URL: http://host.docker.internal:6333
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:6006
+  OTEL_SERVICE_NAME: sentinelops

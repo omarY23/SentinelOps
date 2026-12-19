@@ -1,0 +1,9 @@
+groups:
+  - name: inference
+    rules:
+      - alert: SentinelInferenceFailing
+        expr: sum(rate(sentinel_failures_total[5m])) / sum(rate(sentinel_calls_total[5m])) > 0.2
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Over 20% of SentinelOps inference attempts failed
