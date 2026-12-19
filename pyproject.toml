@@ -5,7 +5,7 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
  "fastapi", "uvicorn", "httpx", "pydantic>=2", "sqlalchemy>=2", "psycopg[binary]",
  "scikit-learn", "joblib", "prometheus-client", "opentelemetry-sdk",
- "opentelemetry-exporter-otlp-proto-http", "qdrant-client>=1.13"
+ "opentelemetry-exporter-otlp-proto-http", "qdrant-client>=1.15,<1.16"
 ]
 [project.optional-dependencies]
 ui = ["streamlit"]

@@ -146,12 +146,23 @@ def run(split, models, fake):
         )
         hits = retrieve(detected) if detected else []
         shared = time.perf_counter() - start
-        records.append(dict(label=label, detected=bool(detected), hits=hits,windows=detected,shared=shared))
+        records.append(
+            dict(
+                label=label,
+                detected=bool(detected),
+                hits=hits,
+                windows=detected,
+                shared=shared,
+            )
+        )
     # Keep one model resident at a time on single-GPU laptops.
     for arm in ("router", "baseline"):
-        for i,row in enumerate(sorted(records,key=lambda r:r["label"]["seed"]%20==0)):
-            if i%20==0:print(arm,i,flush=True)
-            detected,hits,shared=row["windows"],row["hits"],row["shared"]
+        for i, row in enumerate(
+            sorted(records, key=lambda r: r["label"]["seed"] % 20 == 0)
+        ):
+            if i % 20 == 0:
+                print(arm, i, flush=True)
+            detected, hits, shared = row["windows"], row["hits"], row["shared"]
             t = time.perf_counter()
             d = (
                 investigate(detected, baseline=arm == "baseline", hits=hits)
@@ -188,7 +199,7 @@ def run(split, models, fake):
     if not fake:
         import mlflow
 
-        os.environ["MLFLOW_ALLOW_FILE_STORE"]="true"
+        os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
         mlflow.set_tracking_uri(Path("mlruns").resolve().as_uri())
         with mlflow.start_run():
             mlflow.log_params(
