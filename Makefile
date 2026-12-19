@@ -36,7 +36,7 @@ smoke:
 drill:
 	bash deploy/drill.sh
 evaluate:
-	$(PY) -m sentinel.evaluate
+	bash deploy/evaluate.sh
 down:
 	-helm uninstall sentinelops --kube-context kind-sentinelops
 	$(COMPOSE) down

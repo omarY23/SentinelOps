@@ -22,7 +22,13 @@ def test_degraded():
     )
     report = dict(
         split="tune",
-        models={SMALL: "a", LARGE: "b"},
+        models={SMALL: "a" * 64, LARGE: "b" * 64},
+        code="a" * 40,
+        data="v1",
+        detector="v1",
+        prompt="v1",
+        token_reduction=0.2,
+        drift={"false_alerts_per_hour": 1.0},
         image="sha256:" + "a" * 64,
         fake=False,
         vector=True,

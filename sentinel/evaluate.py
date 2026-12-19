@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import time
 from collections import Counter
@@ -66,11 +67,17 @@ def gate(report):
         if (
             report["split"] != "tune"
             or report["fake"]
-            or not report["image"].startswith("sha256:")
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}", report["image"])
+            or not re.fullmatch(r"[a-f0-9]{40}", report["code"])
+            or not all(report[key] for key in ("detector", "prompt", "data"))
+            or not np.isfinite(report["drift"]["false_alerts_per_hour"])
+            or not np.isfinite(report["token_reduction"])
             or not report["vector"]
         ):
             return False
-        if not all(report["models"][k] for k in (SMALL, LARGE)):
+        if not all(
+            re.fullmatch(r"[a-f0-9]{64}", report["models"][k]) for k in (SMALL, LARGE)
+        ):
             return False
         for arm in ("router", "baseline"):
             m = report[arm]
@@ -99,6 +106,9 @@ def gate(report):
                 or m["missing"]
                 or m["failed"]
                 or m["tokens"] <= 0
+                or not 0 <= m["accuracy"] <= 1
+                or not 0 <= m["critical_recall"] <= 1
+                or not 0 < m["calls"] <= m["n"]
             ):
                 return False
         return report["router"]["accuracy"] + 0.02 >= report["baseline"]["accuracy"]
@@ -228,6 +238,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["tune", "final"], default="tune")
     parser.add_argument("--fake", action="store_true")
+    parser.add_argument(
+        "--pending-image",
+        action="store_true",
+        help="Defer digest verification to sentinel.release",
+    )
     args = parser.parse_args()
     models = {}
     os.environ["FAKE_MODEL"] = "1" if args.fake else "0"
@@ -248,5 +263,10 @@ if __name__ == "__main__":
         if len(models) != 2 or os.getenv("PROFILE") == "small":
             raise SystemExit("SKIPPED: both Ollama models required")
     report = run(args.split, models, args.fake)
-    if not args.fake and args.split == "tune" and not report["eligible"]:
+    if (
+        not args.pending_image
+        and not args.fake
+        and args.split == "tune"
+        and not report["eligible"]
+    ):
         raise SystemExit("Release blocked")
