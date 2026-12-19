@@ -24,7 +24,11 @@ def summary(rows):
     return {
         "symptoms": list(signals(rows)),
         "windows": [
-            {k: v for k, v in w.items() if k not in ("ids", "service", "flagged")}
+            {
+                k: v
+                for k, v in w.items()
+                if k not in ("ids", "service", "flagged", "peaks")
+            }
             for w in rows
         ],
     }

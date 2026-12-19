@@ -35,6 +35,7 @@ def windows(events):
                 for k in GAUGES
             },
             ids=sorted(e.id for e in rows),
+            peaks={k: max(rows, key=lambda e: getattr(e, k) or 0).id for k in GAUGES},
         )
 
 

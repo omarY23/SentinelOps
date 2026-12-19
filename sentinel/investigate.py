@@ -11,7 +11,7 @@ from sentinel.retrieve import BOOKS, retrieve, signals, summary
 
 SMALL = "qwen2.5:3b"
 LARGE = "qwen2.5:7b"
-PROMPT = "grounded-v1"
+PROMPT = "grounded-v2"
 
 
 class Answer(BaseModel):
@@ -31,12 +31,20 @@ def generate(model, payload):
             runbook_id="rb-" + cause,
             check_id=cause,
         ), 0
+    schema = Answer.model_json_schema()
+    for field, values in {
+        "event_id": payload["event_ids"],
+        "runbook_id": [*payload["runbooks"], "unknown"],
+        "cause": [*BOOKS, "unknown"],
+        "check_id": [*BOOKS, "unknown"],
+    }.items():
+        schema["properties"][field]["enum"] = values
     response = httpx.post(
         os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/generate",
-        timeout=float(os.getenv("MODEL_TIMEOUT", "45")),
+        timeout=float(os.getenv("MODEL_TIMEOUT", "120")),
         json={
             "model": model,
-            "format": Answer.model_json_schema(),
+            "format": schema,
             "stream": False,
             "options": {"temperature": 0, "num_predict": 120},
             "prompt": "Choose the most supported symptom as cause or unknown. Copy one exact event_id, matching rb- runbook_id and check_id (same as cause). Data: "
@@ -98,10 +106,10 @@ def investigate(rows, baseline=False, hits=None):
             )
             result.update(route=route, attempted_route=route)
             ids = [
-                event
+                w["peaks"]["upstream_ms" if key == "upstream" else key]
+                for key, times in signs.items()
                 for w in rows
-                if w["time"] in sum(signs.values(), [])
-                for event in w["ids"][:1]
+                if w["time"] in times
             ] or [rows[0]["ids"][0]]
         if route == "rule":
             answer = Answer(
