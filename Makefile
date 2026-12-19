@@ -1,0 +1,42 @@
+-include .env
+export
+PY=.venv/bin/python
+K=kubectl --context kind-sentinelops
+COMPOSE=docker compose -f deploy/compose.yaml
+.PHONY: setup up seed train demo test deploy smoke evaluate down api ui drill offline ci-smoke
+setup:
+	uv sync --frozen --all-extras
+	test -f .env || cp .env.example .env
+up:
+	$(COMPOSE) up -d --wait
+seed:
+	$(PY) -m sentinel.data
+train:
+	$(PY) -m sentinel.detect
+api:
+	$(PY) -m uvicorn sentinel.api:app
+ui:
+	$(PY) -m streamlit run sentinel/ui.py --server.address 127.0.0.1
+demo:
+	$(PY) -m sentinel.demo
+test:
+	.venv/bin/ruff check sentinel tests --select E4,E7,E9,F,I
+	.venv/bin/ruff format --check sentinel tests
+	QDRANT_URL= OTEL_EXPORTER_OTLP_ENDPOINT= $(PY) -m pytest -q
+deploy: up
+	bash deploy/kind.sh local
+offline:
+	bash deploy/kind.sh offline
+ci-smoke:
+	$(COMPOSE) up -d --wait db
+	bash deploy/kind.sh smoke
+	$(MAKE) smoke
+smoke:
+	$(K) exec deployment/sentinelops -- python -m sentinel.demo
+drill:
+	bash deploy/drill.sh
+evaluate:
+	$(PY) -m sentinel.evaluate
+down:
+	-helm uninstall sentinelops --kube-context kind-sentinelops
+	$(COMPOSE) down
