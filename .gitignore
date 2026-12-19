@@ -1,0 +1,12 @@
+.tools/
+.venv/
+.env
+*.db
+data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+*.joblib
+reports/local/

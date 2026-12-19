@@ -1,0 +1,23 @@
+[project]
+name = "sentinelops"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+ "fastapi", "uvicorn", "httpx", "pydantic>=2", "sqlalchemy>=2", "psycopg[binary]",
+ "scikit-learn", "joblib", "prometheus-client", "opentelemetry-sdk",
+ "opentelemetry-exporter-otlp-proto-http", "qdrant-client>=1.13"
+]
+[project.optional-dependencies]
+ui = ["streamlit"]
+vector = ["sentence-transformers>=3", "torch"]
+tracking = ["mlflow-skinny"]
+[dependency-groups]
+dev = ["pytest", "ruff"]
+[tool.uv.sources]
+torch = [{ index = "cpu", marker = "sys_platform != 'darwin'" }]
+[[tool.uv.index]]
+name = "cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+[tool.pytest.ini_options]
+pythonpath = ["."]
