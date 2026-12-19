@@ -20,7 +20,15 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(
+    lifespan=lifespan,
+    telemetry={
+        "tracing": False,
+        "logs": False,
+        "operation_spans": False,
+        "auto_configure": False,
+    },
+)
 
 
 @app.get("/live")
@@ -98,9 +106,10 @@ def review(id: str, review: Review):
     if review.decision == "correct" and not review.correction.strip():
         raise HTTPException(422, "Correction required")
     with s.engine.begin() as c:
-        body = dict(
-            **review.model_dump(), trace_id=read(c, id)["diagnosis"]["trace_id"]
-        )
+        diagnosis = read(c, id)["diagnosis"]
+        if review.decision == "accept" and not diagnosis["cause"]:
+            raise HTTPException(422, "A human diagnosis is required")
+        body = dict(**review.model_dump(), trace_id=diagnosis["trace_id"])
         c.execute(
             s.reviews.insert().values(id=uuid.uuid4().hex, incident=id, body=body)
         )

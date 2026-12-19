@@ -22,7 +22,7 @@ demo:
 test:
 	.venv/bin/ruff check sentinel tests --select E4,E7,E9,F,I
 	.venv/bin/ruff format --check sentinel tests
-	QDRANT_URL= OTEL_EXPORTER_OTLP_ENDPOINT= $(PY) -m pytest -q
+	QDRANT_URL= OTEL_EXPORTER_OTLP_ENDPOINT= PROFILE=full $(PY) -m pytest -q
 deploy: up
 	bash deploy/kind.sh local
 offline:

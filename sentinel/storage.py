@@ -46,6 +46,11 @@ def ingest(events):
 
 
 def batch():
+    with span("batch"):
+        return _score_pending()
+
+
+def _score_pending():
     with engine.begin() as c:
         if c.dialect.name == "postgresql":
             c.execute(db.text("SELECT pg_advisory_xact_lock(71949)"))
