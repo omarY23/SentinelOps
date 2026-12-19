@@ -1,5 +1,30 @@
 # Benchmark
 
+## Real-model tuning results
+
+**Routing preserved diagnosis accuracy and saved 20.03% of tokens.** This falls short of the proposed 30% savings. Forty pool cases bypassed inference. Ten masked cases went to human review under both strategies. There were no incorrect accepted causes and no unsupported accepted citations in the replay verifier.
+
+| Metric | Router | Always 7B |
+|---|---:|---:|
+| Critical episodes detected | 67/67 | 67/67 |
+| Missed episodes | 0 | 0 |
+| Top-ranked accuracy | 95% | 95% |
+| Runbook Recall@5 | 100% | 100% |
+| Human review | 5% | 5% |
+| Rejected or unsupported responses | 10 | 10 |
+| Model calls | 160 | 200 |
+| Prompt and completion tokens | 115,005 | 143,815 |
+| Tokens per episode | 575.0 | 719.1 |
+| Median latency | 1.68 s | 4.01 s |
+| p95 latency | 3.77 s | 5.00 s |
+| Recorded inference time | 342.10 s | 6,308.89 s |
+
+Two baseline observations, seeds 776 and 781, measured 5,117.30 and 396.23 seconds. Both exceeded the configured HTTP inactivity timeout without registering a retry. The cause was not established. The next largest value was 8.39 seconds. The table retains both outliers. **Do not infer a total runtime speedup from this run.** Repeat on a dedicated, continuously awake host before drawing performance conclusions.
+
+Each category contained 50 episodes. Both strategies got 40 pool, 50 upstream, 50 memory and 50 queue diagnoses right. All ten errors were abstentions on masked pool episodes. Neither method recovered the hidden cause. A useful next experiment would vary missing gauges across every family and include competing signals.
+
+The [verified report](tuning-0efef2c.json) binds the host replay to candidate `0efef2c`, its local Docker image ID, exact Ollama model digests and normalized prediction checksum. The source and lock matched the container. MLflow run `581ac5288f4d41ac920ac34b7599428a` stored the raw predictions and pre-verification report locally. Source and citation verification subsequently made the candidate eligible for review. No promotion was performed. Later UI, API telemetry, validation and operations changes are outside that image. No result here grants approval for HEAD.
+
 ## Design
 
 Synthetic checkout traffic uses four fault families and disjoint seed and template ranges. The 600 history episodes use templates 0–11, the 200 tuning episodes use 12–15, and the 200 reserved episodes use 16–19. The detector trains only on healthy periods. Runbooks are the sole retrieval corpus. The tuning set has 67 critical episodes. Criticality is assigned by seed, independent of severity. Ten pool incidents deliberately omit the pool gauge.

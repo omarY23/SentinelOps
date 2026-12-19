@@ -1,0 +1,67 @@
+{
+  "split": "tune",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "fake": false,
+  "vector": true,
+  "image": "sha256:9d053a0338e1cec46d823831a6899280a44cd608324bfb87c47cffbfc3ba4a0e",
+  "detector": "iforest-1",
+  "prompt": "grounded-v2",
+  "data": "synthetic-v1",
+  "code": "0efef2c35fd8dca08946def165a33a4028980b7a",
+  "drift": {
+    "ks_rpm": 1.0,
+    "false_alerts_per_hour": 3.4,
+    "shifted_false_alerts_per_hour": 0.2,
+    "reevaluate": true,
+    "retraining_review": false
+  },
+  "router": {
+    "n": 200,
+    "critical": 67,
+    "critical_recall": 1.0,
+    "misses": 0,
+    "accuracy": 0.95,
+    "errors": {
+      "pool": 10
+    },
+    "wrong": 0,
+    "recall5": 1.0,
+    "review_rate": 0.05,
+    "rejected": 10,
+    "missing": 0,
+    "failed": 0,
+    "p50": 1.6826985499938019,
+    "p95": 3.768769924988736,
+    "calls": 160,
+    "tokens": 115005,
+    "seconds": 342.1013170990627
+  },
+  "baseline": {
+    "n": 200,
+    "critical": 67,
+    "critical_recall": 1.0,
+    "misses": 0,
+    "accuracy": 0.95,
+    "errors": {
+      "pool": 10
+    },
+    "wrong": 0,
+    "recall5": 1.0,
+    "review_rate": 0.05,
+    "rejected": 10,
+    "missing": 0,
+    "failed": 0,
+    "p50": 4.011591500020586,
+    "p95": 5.002544450003187,
+    "calls": 200,
+    "tokens": 143815,
+    "seconds": 6308.892294699792
+  },
+  "token_reduction": 0.20032680874734898,
+  "eligible": true,
+  "tag": "sentinelops:0efef2c",
+  "predictions_sha256": "56d52217d45e2644f5ba6113aaa74cc63655d816936d0319190a70e993974543"
+}
