@@ -2,6 +2,12 @@
 
 ## Real-model tuning results
 
+Median replay latency fell **58.05%** and p95 fell **24.66%** against always using Qwen 2.5 7B. Each percentage compares the baseline and routed percentiles across the same 200 synthetic episodes. Replay latency includes detection and retrieval. The model-request component alone fell 58.82% at the median and 24.64% at p95 per incident, counting bypassed requests as zero.
+
+Run `make benchmark` or `python -m sentinel.compare reports/tuning-0efef2c.json` in the project environment for the saved comparison. To include model-request percentiles, append `--predictions reports/local/tune/real/predictions.jsonl` to the Python command when the matching local file is available. The tool checks its checksum.
+
+For fresh measurements run `make evaluate` with both models and Qdrant available. Open `reports/local/tune/real/comparison.md` or inspect the reduction percentages in MLflow. Use `make benchmark REPORT=reports/local/tune/real/verified.json PREDICTIONS=reports/local/tune/real/predictions.jsonl` to display the verified local run. A negative reduction means the router used more.
+
 **Routing preserved diagnosis accuracy and saved 20.03% of tokens.** This falls short of the proposed 30% savings. Forty pool cases bypassed inference. Ten masked cases went to human review under both strategies. There were no incorrect accepted causes and no unsupported accepted citations in the replay verifier.
 
 | Metric | Router | Always 7B |

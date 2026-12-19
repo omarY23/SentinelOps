@@ -1,6 +1,11 @@
 -include .env
 export
 PY=.venv/bin/python
+.DEFAULT_GOAL := setup
+REPORT ?= reports/tuning-0efef2c.json
+.PHONY: benchmark
+benchmark:
+	$(PY) -m sentinel.compare $(REPORT) $(if $(PREDICTIONS),--predictions $(PREDICTIONS))
 K=kubectl --context kind-sentinelops
 COMPOSE=docker compose -f deploy/compose.yaml
 .PHONY: setup up seed train demo test deploy smoke evaluate down api ui drill offline ci-smoke monitor

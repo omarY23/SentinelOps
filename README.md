@@ -83,6 +83,7 @@ flowchart LR
 | `make smoke` | Exercise ingestion and investigation inside an API pod |
 | `make drill` | Replace one demo pod and time recovery |
 | `make evaluate` | Build a versioned candidate, run paired local inference and verify the report |
+| `make benchmark` | Print latency and token reductions from the checked-in tuning report without starting any services |
 | `make down` | Uninstall the demo Helm release and stop Compose, preserving volumes and cluster |
 
 See [operations](docs/operations.md) for limitations, networking and cleanup. The local demo scans stored events on each batch and serializes scoring across replicas. Use small synthetic datasets. It is not designed for production ingestion.

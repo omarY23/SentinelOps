@@ -12,6 +12,7 @@ from pathlib import Path
 import httpx
 import numpy as np
 
+from sentinel.compare import comparison
 from sentinel.data import dataset, episode
 from sentinel.detect import VERSION, groups, score, windows
 from sentinel.investigate import LARGE, PROMPT, SMALL, investigate
@@ -201,6 +202,14 @@ def run(split, models, fake):
     report["eligible"] = gate(report)
     out = Path("reports/local") / split / ("fake" if fake else "real")
     out.mkdir(parents=True, exist_ok=True)
+    if not fake:
+        try:
+            report["efficiency"], markdown = comparison(report, records)
+        except ValueError as exc:
+            report["eligible"] = False
+            markdown = f"Comparison unavailable. {exc}\n"
+        (out / "comparison.md").write_text(markdown, encoding="utf-8")
+        print(markdown)
     (out / "predictions.jsonl").write_text(
         "".join(json.dumps(r) + "\n" for r in records)
     )
@@ -230,7 +239,10 @@ def run(split, models, fake):
                 mlflow.log_metrics(
                     {arm + "_" + k: v for k, v in report[arm].items() if k != "errors"}
                 )
-            mlflow.log_artifacts(str(out))
+            if "efficiency" in report:
+                mlflow.log_metrics(report["efficiency"])
+            for name in ("predictions.jsonl", "report.json", "comparison.md"):
+                mlflow.log_artifact(str(out / name))
     return report
 
 
