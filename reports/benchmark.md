@@ -1,5 +1,30 @@
 # Benchmark
 
+## Frozen evaluation on 200 held-out incidents
+
+On 2026-12-21 the router and always-7B baseline each diagnosed **190 of 200** held-out synthetic incidents correctly. Routing used **20.54% fewer tokens** and reduced **p95 replay latency by 65.45%** in this run. Both strategies returned exactly the same top-ranked cause or abstention on every episode.
+
+The [protocol](final-protocol.md) was pushed as `d16b7e8` before scoring. The evaluated code was `24b489c`. Both models matched the tuning digests. The same process completed despite a connection interruption. No episodes were dropped or rerun. The [audited JSON](final-24b489c.json) includes the raw prediction checksum, model identifiers and independent percentile calculation. MLflow run `4282b331203a4a1383bf9372388b3bc9` holds the local artifacts.
+
+| Held-out metric | Always Qwen 2.5 7B | Frozen router | Reduction |
+|---|---:|---:|---:|
+| Replay p50 | 6.297 s | 1.447 s | 77.01% |
+| Replay p95 | 9.079 s | 3.137 s | 65.45% |
+| Inference time per incident p50 | 6.088 s | 1.420 s | 76.68% |
+| Inference time per incident p95 | 9.031 s | 3.112 s | 65.54% |
+| Prompt and completion tokens | 145,152 | 115,339 | 20.54% |
+| Model calls | 200 | 160 | 20% |
+| Critical recall | 67/67 | 67/67 | — |
+| Runbook Recall@5 | 200/200 | 200/200 | — |
+| Diagnosis accuracy | 95% | 95% | — |
+| Human review | 10/200 | 10/200 | — |
+
+The router used 40 exact rules, 150 small-model calls and 10 large-model calls. Both strategies abstained on all ten masked pool cases, counted as errors. Each got 40/50 pool, 50/50 upstream, 50/50 memory and 50/50 queue diagnoses right. The audit verified all accepted citations against the measured events and retrieved runbooks. No retries or failed calls were recorded. The 29,813 tokens saved fall short of the 30% savings target.
+
+Replay time includes shared detection and retrieval, then each strategy's routing and generation. Inference time includes zero for rule bypass. Percentiles use all observations. The slowest routed episode took 140.25 seconds (seed 889), versus 57.59 seconds for the slowest baseline episode (seed 800). The reason for the long routed call is unknown. The router ran first on the same laptop. Baseline median latency increased from 3.90 seconds in its first 50 cases to 8.59 seconds in its last 50. Hardware load and execution order may have affected the speed comparison. Treat the results as single-run measurements.
+
+Use `make benchmark REPORT=reports/final-24b489c.json` to print the aggregate comparison. Add `PREDICTIONS=reports/local/final/real/predictions.jsonl` on the original host to verify the checksum and recompute inference percentiles. This host evaluation does not authorize an image release. The tuning-only gate sets `eligible` to false for final runs.
+
 ## Real-model tuning results
 
 Median replay latency fell **58.05%** and p95 fell **24.66%** against always using Qwen 2.5 7B. Each percentage compares the baseline and routed percentiles across the same 200 synthetic episodes. Replay latency includes detection and retrieval. The model-request component alone fell 58.82% at the median and 24.64% at p95 per incident, counting bypassed requests as zero.
@@ -47,4 +72,4 @@ Across five held-out healthy hours the detector raised 3.4 false alerts per hour
 
 ## Scope
 
-All inputs are synthetic. Request volumes are low, each episode contains at most one fault, and the masked cases belong to one category. The benchmark does not test concurrent outages, production logs or an operator's time to resolve incidents. Local CPU and GPU contention, model loading and cache order affect latency. The final split remains reserved.
+All inputs are synthetic. Request volumes are low, each episode contains at most one fault, and the masked cases belong to one category. The benchmark does not test concurrent outages, production logs or an operator's time to resolve incidents. Local CPU and GPU contention, model loading and cache order affect latency. The final split is now consumed. Seeds and template IDs were disjoint, but all splits share the same generator and fault families.

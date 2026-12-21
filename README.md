@@ -4,6 +4,8 @@ A local incident investigation assistant for synthetic checkout outages. It grou
 
 [Walkthrough and drill log](docs/operations.md) · [Benchmark](reports/benchmark.md) · [Release procedure](docs/release.md)
 
+In a [frozen evaluation](reports/benchmark.md) on 200 held-out synthetic incidents, routing retained 95% diagnosis accuracy, used 20.54% fewer tokens and reduced p95 replay latency from 9.08 to 3.14 seconds versus always using Qwen 2.5 7B. Run `make benchmark REPORT=reports/final-24b489c.json` for the recorded comparison.
+
 ## Laptop setup
 
 Use Linux or WSL2 with Docker Compose v2, Make, Git, uv, Python 3.12 and host Ollama. The lock supports Python 3.11–3.13. For kind, install kubectl, kind 0.30 and Helm 3.18. Budget roughly 16 GB of RAM for the full stack and additional disk for images and model caches. The installed model weights were about 1.9 GB and 4.7 GB. Runtime memory also depends on context size and GPU offload.

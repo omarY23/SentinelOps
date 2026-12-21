@@ -8,7 +8,7 @@ Inspect `reports/local/tune/real/`. The raw predictions, report and verified rep
 
 The gate checks a frozen 200-episode tuning replay, validates citations against regenerated data, requires complete metrics and model identifiers, and rejects critical recall below 95% or a diagnosis drop exceeding two percentage points. A missing gauge with a deliberate abstention counts as incorrect. It is allowed when no diagnosis is asserted. An unsupported assertion or missing retrieval blocks release. Retried model calls block verification because the service cannot count tokens for failed attempts. Tests include deliberately degraded candidates.
 
-The 85% absolute accuracy, 90% retrieval and 30% token reduction goals are reported separately. Review all failures, false alerts and the traffic-shift result before promotion. Distribution drift triggers reevaluation. Consider retraining only after labeled degradation and human review. Keep the final 200 cases reserved. After policy freeze, use `.venv/bin/python -m sentinel.evaluate --split final` with the same environment and image identifier. This separate run cannot grant approval.
+The 85% absolute accuracy, 90% retrieval and 30% token reduction goals are reported separately. Review all failures, false alerts and the traffic-shift result before promotion. Distribution drift triggers reevaluation. Consider retraining only after labeled degradation and human review. The [frozen holdout](../reports/benchmark.md) was evaluated on 2026-12-21. Future comparisons on these cases are regression tests. Reserve new unseen cases for independent evaluation of future policies. This separate run cannot grant approval.
 
 ## GitOps
 

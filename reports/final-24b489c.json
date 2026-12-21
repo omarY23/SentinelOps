@@ -1,0 +1,121 @@
+{
+  "split": "final",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "fake": false,
+  "vector": true,
+  "image": "unbound",
+  "detector": "iforest-1",
+  "prompt": "grounded-v2",
+  "data": "synthetic-v1",
+  "code": "24b489c2ad9ead726bc70fc551127ae4df57ee80",
+  "drift": {
+    "ks_rpm": 1.0,
+    "false_alerts_per_hour": 3.4,
+    "shifted_false_alerts_per_hour": 0.2,
+    "reevaluate": true,
+    "retraining_review": false
+  },
+  "router": {
+    "n": 200,
+    "critical": 67,
+    "critical_recall": 1.0,
+    "misses": 0,
+    "accuracy": 0.95,
+    "errors": {
+      "pool": 10
+    },
+    "wrong": 0,
+    "recall5": 1.0,
+    "review_rate": 0.05,
+    "rejected": 10,
+    "missing": 0,
+    "failed": 0,
+    "p50": 1.4474922000081278,
+    "p95": 3.136952860018937,
+    "calls": 160,
+    "tokens": 115339,
+    "seconds": 411.8008649011608
+  },
+  "baseline": {
+    "n": 200,
+    "critical": 67,
+    "critical_recall": 1.0,
+    "misses": 0,
+    "accuracy": 0.95,
+    "errors": {
+      "pool": 10
+    },
+    "wrong": 0,
+    "recall5": 1.0,
+    "review_rate": 0.05,
+    "rejected": 10,
+    "missing": 0,
+    "failed": 0,
+    "p50": 6.297448900062591,
+    "p95": 9.078945110080529,
+    "calls": 200,
+    "tokens": 145152,
+    "seconds": 1257.5592951002764
+  },
+  "token_reduction": 0.20539158950617287,
+  "eligible": false,
+  "efficiency": {
+    "p50_reduction_pct": 77.0146257162366,
+    "p95_reduction_pct": 65.44804686024682,
+    "tokens_reduction_pct": 20.539158950617285,
+    "calls_reduction_pct": 20.0,
+    "tokens_saved": 29813,
+    "accuracy_change_pp": 0.0,
+    "inference_p50_reduction_pct": 76.68240249016152,
+    "inference_p95_reduction_pct": 65.5377052383818
+  },
+  "audit": {
+    "baseline": {
+      "routes": {
+        "large": 200
+      },
+      "review_reasons": {
+        "unsupported or missing evidence": 10
+      },
+      "retries": 0,
+      "correct": 190,
+      "elapsed": {
+        "p50": 6.297448900062591,
+        "p95": 9.07894511008053,
+        "max": 57.59448019997217
+      },
+      "seconds": {
+        "p50": 6.088029649981763,
+        "p95": 9.030633440002566,
+        "max": 9.796647400013171
+      }
+    },
+    "router": {
+      "routes": {
+        "large": 10,
+        "small": 150,
+        "rule": 40
+      },
+      "review_reasons": {
+        "unsupported or missing evidence": 10
+      },
+      "retries": 0,
+      "correct": 190,
+      "elapsed": {
+        "p50": 1.4474922000081278,
+        "p95": 3.136952860018937,
+        "max": 140.25349519995507
+      },
+      "seconds": {
+        "p50": 1.4195822500623763,
+        "p95": 3.112163514934946,
+        "max": 140.22561720001977
+      }
+    }
+  },
+  "predictions_sha256": "a01f87e6afb26c12294a0279d579bdc65868067a94b2221ae13b294781adcf65",
+  "protocol_commit": "d16b7e8"
+}
