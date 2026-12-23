@@ -8,6 +8,16 @@ SentinelOps detects synthetic checkout outages, finds relevant runbooks and sugg
 
 One [local replay](reports/benchmark.md) with a frozen routing policy. The 7B baseline slowed during the run, so latency gains may vary.
 
+## Dashboards
+
+The first three views show a local synthetic replay. MLflow compares the [held-out results](reports/benchmark.md). Click any screenshot to enlarge.
+
+| Streamlit · Incident review | Grafana · Live inference metrics |
+|---|---|
+| [![Checkout queue, latency timeline and suggested diagnosis](docs/screenshots/streamlit.png)](docs/screenshots/streamlit.png) | [![Route volume, p95 generation time, token use and failures](docs/screenshots/grafana.png)](docs/screenshots/grafana.png) |
+| **Phoenix · Investigation trace** | **MLflow · Router vs. always 7B** |
+| [![Detection, retrieval, routing and generation spans for a small-model investigation](docs/screenshots/phoenix.png)](docs/screenshots/phoenix.png) | [![Held-out accuracy, recall, model calls, latency and tokens](docs/screenshots/mlflow.png)](docs/screenshots/mlflow.png) |
+
 ## CI and local deployment
 
 ```mermaid
