@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="336" viewBox="0 0 1000 336" role="img" aria-labelledby="title description">
+  <title id="title">Routing performance on 200 held-out synthetic incidents</title>
+  <desc id="description">Always using Qwen 2.5 7B and SentinelOps both diagnosed 190 incidents correctly. Routing reduced median latency by 77.01%, p95 latency by 65.45% and token use by 20.54%.</desc>
+  <rect x="1" y="1" width="998" height="334" rx="16" fill="#101b2c" stroke="#32445c"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f3f7fc">
+    <text x="32" y="42" font-size="24" font-weight="bold">200 held-out synthetic incidents</text>
+    <text x="966" y="42" text-anchor="end" font-size="20">95% diagnosis accuracy for both</text>
+    <g font-size="17" fill="#c6d4e4">
+      <rect x="32" y="66" width="16" height="12" rx="3" fill="#92acd2"/>
+      <text x="57" y="78">Always Qwen 2.5 7B</text>
+      <rect x="261" y="66" width="16" height="12" rx="3" fill="#46d9bd"/>
+      <text x="286" y="78">SentinelOps routing</text>
+      <text x="966" y="78" text-anchor="end">Reduction</text>
+    </g>
+    <g transform="translate(0 96)">
+      <path d="M32 0H968" stroke="#304058"/>
+      <text x="32" y="46" font-size="21">Median latency</text>
+      <rect x="261" y="18" width="302.28" height="15" rx="4" fill="#92acd2"/>
+      <rect x="261" y="44" width="69.48" height="15" rx="4" fill="#46d9bd"/>
+      <text x="576" y="32" font-size="18">6.30 s</text>
+      <text x="343" y="58" font-size="18">1.45 s</text>
+      <text x="966" y="47" text-anchor="end" font-size="26" font-weight="bold" fill="#65e6cd">77.01%</text>
+    </g>
+    <g transform="translate(0 173)">
+      <path d="M32 0H968" stroke="#304058"/>
+      <text x="32" y="46" font-size="21">p95 latency</text>
+      <rect x="261" y="18" width="435.79" height="15" rx="4" fill="#92acd2"/>
+      <rect x="261" y="44" width="150.57" height="15" rx="4" fill="#46d9bd"/>
+      <text x="710" y="32" font-size="18">9.08 s</text>
+      <text x="425" y="58" font-size="18">3.14 s</text>
+      <text x="966" y="47" text-anchor="end" font-size="26" font-weight="bold" fill="#65e6cd">65.45%</text>
+    </g>
+    <g transform="translate(0 250)">
+      <path d="M32 0H968" stroke="#304058"/>
+      <text x="32" y="46" font-size="21">Total tokens</text>
+      <rect x="261" y="18" width="436" height="15" rx="4" fill="#92acd2"/>
+      <rect x="261" y="44" width="346.45" height="15" rx="4" fill="#46d9bd"/>
+      <text x="710" y="32" font-size="18">145,152</text>
+      <text x="620" y="58" font-size="18">115,339</text>
+      <text x="966" y="47" text-anchor="end" font-size="26" font-weight="bold" fill="#65e6cd">20.54%</text>
+    </g>
+  </g>
+</svg>

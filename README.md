@@ -1,10 +1,24 @@
 # SentinelOps AI
 
-A local incident investigation assistant for synthetic checkout outages. It groups unusual minutes, retrieves runbooks, proposes a cause and diagnostic check, and hands uncertain cases to an engineer. It never runs remediation commands.
+SentinelOps detects synthetic checkout outages, finds relevant runbooks and suggests a cause with supporting evidence. Engineers review uncertain cases. Remediation stays manual.
 
 [Walkthrough and drill log](docs/operations.md) · [Benchmark](reports/benchmark.md) · [Release procedure](docs/release.md)
 
-In a [frozen evaluation](reports/benchmark.md) on 200 held-out synthetic incidents, routing retained 95% diagnosis accuracy, used 20.54% fewer tokens and reduced p95 replay latency from 9.08 to 3.14 seconds versus always using Qwen 2.5 7B. Run `make benchmark REPORT=reports/final-24b489c.json` for the recorded comparison.
+[![On 200 held-out synthetic incidents, SentinelOps reduced median latency by 77.01%, p95 latency by 65.45% and tokens by 20.54% versus always using Qwen 2.5 7B. Both achieved 95% diagnosis accuracy.](docs/benchmark.svg)](reports/benchmark.md)
+
+One [local replay](reports/benchmark.md) with a frozen routing policy. The 7B baseline slowed during the run, so latency gains may vary.
+
+## CI and local deployment
+
+```mermaid
+flowchart LR
+  A[GitHub Actions] --> B["Lint, pytest and Helm checks"]
+  B --> C[Docker build]
+  C --> D[Helm deploy to kind]
+  D --> E[API smoke test]
+```
+
+In the [recovery drill](docs/operations.md#failure-drill-log), Kubernetes restored **2 ready API replicas in 9 seconds** after one pod was deleted.
 
 ## Laptop setup
 
@@ -85,7 +99,7 @@ flowchart LR
 | `make smoke` | Exercise ingestion and investigation inside an API pod |
 | `make drill` | Replace one demo pod and time recovery |
 | `make evaluate` | Build a versioned candidate, run paired local inference and verify the report |
-| `make benchmark` | Print latency and token reductions from the checked-in tuning report without starting any services |
+| `make benchmark REPORT=reports/final-24b489c.json` | Reproduce the chart values from the held-out report |
 | `make down` | Uninstall the demo Helm release and stop Compose, preserving volumes and cluster |
 
 See [operations](docs/operations.md) for limitations, networking and cleanup. The local demo scans stored events on each batch and serializes scoring across replicas. Use small synthetic datasets. It is not designed for production ingestion.
